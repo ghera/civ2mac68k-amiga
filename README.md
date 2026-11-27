@@ -1,0 +1,62 @@
+# Civ2-Amiga
+
+Civilization II on the Amiga, from the Mac 68k version of the game.
+
+The Mac version was built for the Motorola 68000 family, the same processors the Amiga has. This project does not rewrite the game: the original program's own 68k code runs on the Amiga unchanged, and every call it makes to the Mac's system (memory, files, drawing, windows, menus, sound) is answered by our own code. The rules, the map, the cities, combat and the computer's play are therefore exactly the original's.
+
+This package holds only our work. The game itself is not in it: you need your own copy of the Mac CD, and a script makes the files the port reads from it on your PC.
+
+## What you need
+
+### The Amiga
+
+| | Minimum | Advised |
+| --- | --- | --- |
+| Processor | 68020 (a stock A1200's 68EC020 runs it, slowly) | 68030 at 50 MHz or better |
+| Fast RAM | 8 MB | 16 MB |
+| Graphics | AGA (640x480 or 640x512 in 256 colours) | a graphics card with a 640x480 or 800x600 screen mode in 256 colours |
+| System | Kickstart and Workbench 3.0 | 3.1 |
+| Hard disk | 60 MB free | |
+
+On AGA, a monitor that shows the Productivity or DblPAL modes gives a steady 640x480 picture; without those monitor drivers the screen is interlaced.
+
+### The game
+
+The **Macintosh CD of Civilization II, MacSoft/WizardWorks, 1997**. It is the hybrid disc for 68k and Power Macintosh, and the port uses the 68k program on it: the application `Civilization II` in the folder `Civilization II for 68K`, version 1.0, the only 68k version published (there was no updater for it).
+
+These do not work: the Windows and PlayStation versions, and the Mac *Civilization II Gold* and *Multiplayer Gold Edition*, which are for Power Macintosh only.
+
+You need the CD as an image file: a raw `.bin` with its `.cue`, or an `.iso`, `.toast` or `.img`.
+
+### A PC for the preparation
+
+Any computer with Python 3.9 or later (Windows, macOS or Linux), and two packages: `pip install machfs capstone`.
+
+## Installing
+
+1. **Prepare the game's files on the PC.** In this folder, run `python prepare.py "path/to/your CD image.bin"`. It reads the CD's Mac volume and writes a folder `Civ2` here, about 50 MB: the CD's files in `Civ2/CD`, and the game's code made ready for the Amiga (the `civ2-68k` files). The CD's videos are left out, as the port does not play them. If the script says the application is not the one it knows, the CD is a different edition and the port will probably not run it.
+2. **Unpack `Civ2-Amiga-<version>.lha` on the Amiga**, wherever you like on the hard disk. It makes a drawer `Civ2` with the program `civ2` in it, and the Mac's Times, Helvetica and New York that the game lays out its windows with (`civ2-fonts`). The menus use the Workbench's own Helvetica 15 from `FONTS:`.
+3. **Copy the contents of the PC's `Civ2` folder into that drawer**, so that `civ2`, the `civ2-68k` files and the drawer `CD` are side by side.
+4. **Start it from a Shell**: `CD` into the drawer, then `civ2`. A requester asks for the screen mode the first time.
+
+Saved games go through a file requester and may be kept anywhere. The game's preferences and the files it writes by itself stay in the drawer (`Preferences`, `written`).
+
+## What works
+
+The whole game plays: new games and saved ones, the scenarios, the map editor's maps, the Civilopedia, the sound effects. Not there: the videos (the wonders and the council), and the CD's music.
+
+## Versions
+
+The version is in the archive's name, and `Version civ2` in a Shell prints the program's. `CHANGELOG.md` says what each version changes.
+
+## Status
+
+This is a preview, not a release. `DISTRIBUTION.md` in the development repository lists what is still to do before the first public one.
+
+## Credits
+
+* Mikael Kalms' `c2p1x1_8_c5_bm`, the chunky-to-planar conversion used on AGA.
+* ReqTools, by Nico François and Magnus Holmgren, for the file requester (`Libs/reqtools.library` in the archive, freely distributable).
+* The Mac's Times, Helvetica and New York bitmaps in `civ2-fonts` are Apple's, from Mac System 7.
+
+"Civilization" is a trademark of Take-Two Interactive. This project is not affiliated with or endorsed by Take-Two, Firaxis or MacSoft. It contains no part of the game.
