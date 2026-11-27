@@ -18,7 +18,7 @@ This package holds only our work. The game itself is not in it: you need your ow
 | System | Kickstart and Workbench 3.0 | 3.1 |
 | Hard disk | 60 MB free | |
 
-On AGA, a monitor that shows the Productivity or DblPAL modes gives a steady 640x480 picture; without those monitor drivers the screen is interlaced.
+On AGA, the game is quickest on **PAL High Res Laced** (640x512, interlaced), the mode the requester offers first: on an A1200 with a 68030 at 50 MHz it answers each action in about half the time it takes on Productivity (opening a city 1.6 s against 2.8 s, a zoom 1.2 s against 2.4 s), because a 31 kHz screen takes much more of the chip memory's time. Productivity or DblPAL give a steady picture without the interlace flicker, on a monitor that shows them, at that cost in speed. A graphics card is quicker than either.
 
 ### The game
 
@@ -52,6 +52,12 @@ The version is in the archive's name, and `Version civ2` in a Shell prints the p
 ## Status
 
 This is a preview, not a release. `DISTRIBUTION.md` in the development repository lists what is still to do before the first public one.
+
+## Licence
+
+Our own code and documentation are under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): free for any noncommercial use, no commercial use. It is a source-available licence, not an OSI "open source" one, since no such licence can forbid commercial use. The licence does not cover what is not ours: the game and its files, which every player brings from their own CD, and the third-party files credited below, which keep their own terms.
+
+Required Notice: Copyright (c) 2026 ghera
 
 ## Credits
 
