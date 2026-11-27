@@ -22,7 +22,7 @@ On AGA, the game is quickest on **PAL High Res Laced** (640x512, interlaced), th
 
 ### How it plays on AGA
 
-Even in its quickest setting, a 68030 with PAL interlace, the game is **barely playable**: the Mac program redraws large parts of its 256-colour screen at every step, and AGA's chip memory cannot keep up. A faster processor or a graphics card helps, but this port will not become fluid on a typical A1200.
+On a 68030 with PAL interlace, the game is **barely playable**: the Mac program redraws large parts of its 256-colour screen at every step. Because the port runs the Mac's own code, those drawings come out in the Mac's format, one byte per pixel (chunky). Every change therefore has to be converted (chunky-to-planar, c2p) and written to chip RAM before it appears on screen.
 
 Not being satisfied with that, I am working on a **new version rethought around Intuition**, the Amiga's own windows, screens and gadgets, much as the Amiga version of Colonization was, and drawn for AGA from the start. It takes as its references the Windows 32-bit *Multiplayer Gold Edition* in its last commercial release (5.4.0f, Patch 3, March 1999), [OpenCiv2](https://github.com/openciv2/openciv2) (the reconstruction of the game's source) and [Civ2 UI Additions](https://github.com/FoxAhead/Civ2-UI-Additions) (the interface improvements for MGE). Stay tuned.
 
