@@ -2,6 +2,6 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
-## 0.1.241 (2026-11-27)
+## 0.1.242 (2026-11-27)
 
 - First public release.
