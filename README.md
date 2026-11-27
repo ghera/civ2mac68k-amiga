@@ -20,6 +20,12 @@ This package holds only our work. The game itself is not in it: you need your ow
 
 On AGA, the game is quickest on **PAL High Res Laced** (640x512, interlaced), the mode the requester offers first: on an A1200 with a 68030 at 50 MHz it answers each action in about half the time it takes on Productivity (opening a city 1.6 s against 2.8 s, a zoom 1.2 s against 2.4 s), because a 31 kHz screen takes much more of the chip memory's time. Productivity or DblPAL give a steady picture without the interlace flicker, on a monitor that shows them, at that cost in speed. A graphics card is quicker than either.
 
+### How it plays on AGA
+
+Even in its quickest setting, a 68030 with PAL interlace, the game is **barely playable**: the Mac program redraws large parts of its 256-colour screen at every step, and AGA's chip memory cannot keep up. A faster processor or a graphics card helps, but this port will not become fluid on a typical A1200.
+
+Not being satisfied with that, I am working on a **new version rethought around Intuition**, the Amiga's own windows, screens and gadgets, much as the Amiga version of Colonization was, and drawn for AGA from the start. It takes as its references the Windows 32-bit *Multiplayer Gold Edition* in its last commercial release (5.4.0f, Patch 3, March 1999), [OpenCiv2](https://github.com/openciv2/openciv2) (the reconstruction of the game's source) and [Civ2 UI Additions](https://github.com/FoxAhead/Civ2-UI-Additions) (the interface improvements for MGE). Stay tuned.
+
 ### The game
 
 The **Macintosh CD of Civilization II, MacSoft/WizardWorks, 1997**. It is the hybrid disc for 68k and Power Macintosh, and the port uses the 68k program on it: the application `Civilization II` in the folder `Civilization II for 68K`, version 1.0, the only 68k version published (there was no updater for it).
@@ -45,13 +51,22 @@ Saved games go through a file requester and may be kept anywhere. The game's pre
 
 The whole game plays: new games and saved ones, the scenarios, the map editor's maps, the Civilopedia, the sound effects. Not there: the videos (the wonders and the council), and the CD's music.
 
+## Reporting a bug
+
+Please open an issue at [github.com/ghera/civ2mac68k-amiga/issues](https://github.com/ghera/civ2mac68k-amiga/issues) with:
+
+* **the machine**: the Amiga model, processor and its speed, fast and chip RAM, graphics card if any, Kickstart and Workbench versions; on an emulator, which one and its settings (its configuration file is best);
+* **the version** (`Version civ2` in a Shell, or the archive's name) and the screen mode chosen;
+* **what happened and what you expected**, with **screenshots**;
+* **the steps that make it happen again**, from the start or from a saved game (attach the save if you can).
+
 ## Versions
 
 The version is in the archive's name, and `Version civ2` in a Shell prints the program's. `CHANGELOG.md` says what each version changes.
 
 ## Status
 
-This is a preview, not a release. `DISTRIBUTION.md` in the development repository lists what is still to do before the first public one.
+This is a preview, not a release.
 
 ## Licence
 
