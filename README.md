@@ -68,6 +68,8 @@ The version is in the archive's name, and `Version civ2` in a Shell prints the p
 
 This is a preview, not a release.
 
+This repository holds the distribution only: when the project is complete, all of its source code will be released too.
+
 ## Licence
 
 Our own code and documentation are under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): free for any noncommercial use, no commercial use. It is a source-available licence, not an OSI "open source" one, since no such licence can forbid commercial use. The licence does not cover what is not ours: the game and its files, which every player brings from their own CD, and the third-party files credited below, which keep their own terms.
