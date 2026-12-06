@@ -2,6 +2,10 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 0.2.297 (2026-12-07)
+
+- Fixes: when the drawer `CD` is not beside the program, the game now says so in a requester and does not start. Before, its screen opened and stayed empty, while the system asked for a volume named CIV2CD.
+
 ## 0.2.293 (2026-12-06)
 
 - The game in French or German: the icon's tool types `(LANGUAGE=FRENCH)` and `(LANGUAGE=GERMAN)`, off in brackets, choose the language (or `civ2 LANGUAGE=FRENCH` in a Shell). The texts are the Mac CD's own, which your prepared `CD` drawer already has. Without the option the game is in English, as before.
