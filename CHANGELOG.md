@@ -2,6 +2,12 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 0.2.281 (2026-12-06)
+
+- Fixes: the coloured stripes that could appear on the AGA screen, at random and more often on a busy machine, are gone: the game sometimes wrote its keyboard and mouse events over a line of the screen.
+- Fixes: when the machine has too little free memory for the game, it now says so in a requester, with how much more it needs, instead of crashing.
+- The installation: the game no longer leaves its `CIV2DATA:` and `CIV2CD:` assigns (and the `FONTS:` it makes where there is none) behind when you quit, and it no longer looks for its files on your `DH1:` and `DH2:` when they are not beside it.
+
 ## 0.2.276 (2026-12-06)
 
 - Sound: the music no longer breaks up while you browse the menus on an AGA screen.
