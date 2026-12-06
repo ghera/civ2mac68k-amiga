@@ -2,6 +2,11 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 0.2.289 (2026-12-06)
+
+- For reports: with DIAG, `Civ2-diag.txt` now records each step of the game's start as it happens, and then a line every 3 seconds while it runs. If the game freezes, the file shows where it stopped and whether the whole machine froze or only the game.
+- Fixes: starting the game a second time while it is already running, or after a start that froze, now says so in a requester. Before, the second start froze as well.
+
 ## 0.2.281 (2026-12-06)
 
 - Fixes: the coloured stripes that could appear on the AGA screen, at random and more often on a busy machine, are gone: the game sometimes wrote its keyboard and mouse events over a line of the screen.
