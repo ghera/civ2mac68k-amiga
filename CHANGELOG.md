@@ -2,6 +2,13 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 0.2.293 (2026-12-06)
+
+- The game in French or German: the icon's tool types `(LANGUAGE=FRENCH)` and `(LANGUAGE=GERMAN)`, off in brackets, choose the language (or `civ2 LANGUAGE=FRENCH` in a Shell). The texts are the Mac CD's own, which your prepared `CD` drawer already has. Without the option the game is in English, as before.
+- The menus and the title bar are now in the Workbench's Times 15, which goes with the game's own text, in place of Helvetica 15.
+- Fixes: accented letters now show in the menus, and an accented letter typed on the keyboard (a city's name) reaches the game as the right letter.
+- Fixes: on a PiStorm the game no longer stops after its screen opens, with the title in the bar and nothing else. While it looked for a CD drive it read a part of the Amiga's memory that is empty on an A1200 and not on a PiStorm, and it went on looking for ever.
+
 ## 0.2.289 (2026-12-06)
 
 - For reports: with DIAG, `Civ2-diag.txt` now records each step of the game's start as it happens, and then a line every 3 seconds while it runs. If the game freezes, the file shows where it stopped and whether the whole machine froze or only the game.
