@@ -2,6 +2,26 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
-## 0.1.246 (2026-11-27)
+## 0.2.276 (2026-12-06)
+
+- Sound: the music no longer breaks up while you browse the menus on an AGA screen.
+- Keys: keys pressed while the game is busy redrawing no longer answer the notices that appear next before you can read them. A key pressed once a notice is shown is taken at once.
+- Options: the icon now has two tool types, both off in brackets: `(DIAG)`, for reports, and `(CLOSEWB)`, which closes the Workbench while you play to give its chip RAM to the game, and opens it again when you quit (it works when the game is started from its icon, with no Shell window open on the Workbench). Remove the brackets in Icons > Information to turn one on.
+- For reports: with DIAG, `Civ2-diag.txt` also records the speed of your CPU and of your chip and fast memory.
+- Fixes: the game's request to refresh the CPU's caches after it copies code is now carried out, which accelerators that emulate the CPU (such as a PiStorm) may need.
+
+## 0.2.267 (2026-12-05)
+
+- The installation: the game's drawer has the Workbench's standard drawer icon.
+
+## 0.2.264 (2026-12-05)
+
+- Sound: the CD's music. The preparation script now also converts the CD's nine music tracks into the `Music` drawer (44 MB), and the game plays them as the original did from the CD, with no hiss on the quiet passages. Run `prepare.py` again to get them.
+- Sound: the drums of the opening menus loop without a gap.
+- The screen: an Amiga screen mode taller than 480 lines is now used whole (PAL interlaced 640x512 shows 32 more lines of the game instead of a black band).
+- For reports: the game writes `Civ2-diag.txt` beside itself at every start, describing your machine; the tool type or Shell word `DIAG` makes it record more. Send it with a crash report.
+- Fixes: bits of old text that could stay on the AGA screen after a window closed are gone.
+
+## 0.1
 
 - First public release.

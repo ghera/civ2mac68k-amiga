@@ -9,7 +9,8 @@ with machfs. Into `--to` (default: `Civ2/` next to this script) go:
   as the file and its resource fork as `<name>.rsrc` (what the program's File Manager reads),
   without the QuickTime movies (SKIP);
 * the flat image and its tables (`civ2-68k-*`), built from the application's resource fork by
-  `scripts/build-flat-image.py --packed`.
+  `scripts/build-flat-image.py --packed`;
+* `Music/` - the CD's audio tracks, the game's music, as 8-bit AIFF (from a raw image only).
 
 The Mac's fonts the game lays its dialogs out with (`civ2-fonts`) come in the Amiga archive.
 
@@ -28,6 +29,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RAW, COOKED, BLOCK = 2352, 2048, 512
+VOLUME_BLOCK = 4096	# the music's frames a Paula volume holds for: sound.c's buffer (BUF)
 APPLICATION = "Civilization II for 68K"
 KNOWN = "6f90df7efb4d10b961c44c34db624b399430869f"	# SHA-1 of the application's resource fork, the code
 KEEP = ("Civilization II Files", APPLICATION)	# the CD's folders the program reads
@@ -74,6 +76,89 @@ def hfs_partition(volume):
         if entry[48:80].split(b"\0")[0] == b"Apple_HFS":
             return start * BLOCK, size * BLOCK
     raise SystemExit("no Apple_HFS partition on the CD")
+
+
+def cue_tracks(image):
+    """Each audio track's first and last sector + 1, from the .cue sheet: its INDEX 01 to the
+    next track's INDEX 00 (the pregap left out), the last to the image's end."""
+    tracks, number, audio = [], 0, False
+    for line in image.with_suffix(".cue").read_text(errors="replace").splitlines():
+        words = line.split()
+        if words[:1] == ["TRACK"]:
+            number, audio = int(words[1]), words[2] == "AUDIO"
+        elif words[:1] == ["INDEX"]:
+            minutes, seconds, frames = (int(part) for part in words[2].split(":"))
+            at = (minutes * 60 + seconds) * 75 + frames
+            if words[1] == "00" and tracks and tracks[-1][2] is None:
+                tracks[-1][2] = at
+            if words[1] == "01" and audio:
+                if tracks and tracks[-1][2] is None:
+                    tracks[-1][2] = at
+                tracks.append([number, at, None])
+    if tracks:
+        tracks[-1][2] = image.stat().st_size // RAW
+    return tracks
+
+
+def music(image, to):
+    """The CD's audio tracks (2-10, the game's music: docs/wiki/cd-music.md) as 8-bit stereo AIFF
+    at 22050 Hz, what Paula plays: `to/TRACKnn.AIFF`. Halved with a [1 3 3 1] filter, each block
+    of VOLUME_BLOCK frames as loud as it fits with its Paula volume in an APPL chunk, dithered
+    (triangular, a fixed seed, so the same CD always gives the same files). Only a raw image
+    with its .cue has the audio; 0 files otherwise."""
+    import random
+    from array import array
+    if not image.with_suffix(".cue").is_file() or image.read_bytes()[:12] != b"\x00" + b"\xff" * 10 + b"\x00":
+        return 0
+    noise = random.Random(2)
+    first = [noise.randrange(2048) for _ in range(65536)]
+    second = [noise.randrange(2048) for _ in range(65521)]
+    rate = 22050
+    to.mkdir(parents=True, exist_ok=True)
+    count = 0
+    with image.open("rb") as raw:
+        for number, start, end in cue_tracks(image):
+            raw.seek(start * RAW)
+            samples = array("h", raw.read((end - start) * RAW))	# 16-bit little-endian, L R L R
+            if sys.byteorder == "big":
+                samples.byteswap()
+            frames = len(samples) // 4			# frames out: half the CD's
+            out = bytearray(2 * frames)
+            # x[2n-1] + 3 x[2n] + 3 x[2n+1] + x[2n+2]: the [1 3 3 1] filter, 8 times the level
+            filtered = []
+            for side in (0, 1):
+                x = samples[side::2].tolist()
+                x.append(x[-1])
+                even, odd = x[0:2 * frames + 1:2], x[1:2 * frames:2]
+                filtered.append(list(map(lambda before, here, next_, after: before + 3 * (here + next_) + after,
+                                         [odd[0]] + odd[:-1], even[:frames], odd, even[1:frames + 1])))
+            # The music is quiet (most tracks -22 to -27 dBFS), so at 8 bits the steps were heard
+            # as a hiss. Each block of VOLUME_BLOCK frames (sound.c's buffer) is stored 64/v times
+            # louder, with v the least Paula volume (1-64) its peak allows, and played at v: the
+            # level is the CD's and the steps are 64/v times smaller.
+            volumes = bytearray()
+            for at in range(0, frames, VOLUME_BLOCK):
+                peak = max(max(map(abs, side[at:at + VOLUME_BLOCK])) for side in filtered)
+                volumes.append(min(64, max(1, -(-peak * 64 // (127 * 2048)))))
+            gain = [v for v in volumes for _ in range(VOLUME_BLOCK)][:frames]
+            dither = (first * (frames // len(first) + 1))[:frames], (second * (frames // len(second) + 1))[:frames]
+            for side in (0, 1):
+                # y 64/v, then / 8 / 256 to 8 bits (/ 2048); the dither is two uniforms of one
+                # step (2048), - 2048 centres it and + 1024 rounds
+                out[side::2] = bytes(map(
+                    lambda y, v, a, b: min(127, max(-128, (y * 64 + (a + b - 1024) * v) // (2048 * v))) & 0xFF,
+                    filtered[side], gain, *dither))
+            name = to / f"TRACK{number:02d}.AIFF"
+            exponent = 16383 + rate.bit_length() - 1	# the rate as an 80-bit extended
+            comm = struct.pack(">hIhH", 2, frames, 8, exponent) + struct.pack(">Q", rate << (64 - rate.bit_length()))
+            appl = b"CIV2" + struct.pack(">I", VOLUME_BLOCK) + volumes	# signature, block frames, volumes
+            body = b"AIFF" + b"COMM" + struct.pack(">I", len(comm)) + comm \
+                + b"APPL" + struct.pack(">I", len(appl)) + appl + b"\0" * (len(appl) & 1) \
+                + b"SSND" + struct.pack(">III", len(out) + 8, 0, 0) + out
+            name.write_bytes(b"FORM" + struct.pack(">I", len(body)) + body)
+            count += 1
+            print(f"music: track {number}, {frames / rate:.0f} s, {name}")
+    return count
 
 
 def main():
@@ -125,6 +210,8 @@ def main():
                     "--rsrc", str(rsrc), "--to", str(args.to)], check=True)
     for extra in list(args.to.glob("civ2-68k-analysis.*")) + [args.to / f"civ2-68k{end}" for end in (".elf", ".sym", "-slots.csv", "-traps.csv")]:
         extra.unlink(missing_ok=True)		# the builder's files for an analyser: the program reads none
+    if not music(args.image, args.to / "Music"):
+        print("no music: the CD's audio tracks are only in a raw image with its .cue (the game plays without)")
     print(f"ready: {args.to}")
     return 0
 
