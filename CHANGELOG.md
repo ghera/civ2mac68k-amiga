@@ -2,6 +2,10 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 0.2.302 (2026-12-07)
+
+- Fixes: at its start the game no longer writes into a part of the Amiga's memory that is not its own, which is safer on accelerators and FPGA machines (a PiStorm, a MiniMig).
+
 ## 0.2.297 (2026-12-07)
 
 - Fixes: when the drawer `CD` is not beside the program, the game now says so in a requester and does not start. Before, its screen opened and stayed empty, while the system asked for a volume named CIV2CD.
