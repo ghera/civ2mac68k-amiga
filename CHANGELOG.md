@@ -2,6 +2,14 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 0.3.332 (2026-12-07)
+
+- Fixes: the throne room no longer stops the game with "The port stopped at trap": the text of each addition is shown, and the room can be improved.
+- Fixes: many other places that could stop the game the same way, most of them rare, now go on as on the Mac. The game's own messages (a notice, an error) appear in a requester with their buttons. The movies, which the port does not play yet, are skipped.
+- Saving: a game saved over a larger file of the same name no longer keeps a leftover piece of the old one at its end. The Hall of Fame is written the same way and is fixed too.
+- Holding down the arrow keys, or the keypad's 4 and 6, scrolls the pictures the game scrolls that way.
+- The Mac's dashes and curly quotes show as plain ones in the menus and requesters, instead of a question mark.
+
 ## 0.2.323 (2026-12-07)
 
 - The screen, on a graphics card: the mouse pointer keeps its own colours. Before, it took the game's and turned dark grey, or pink on the start screen.

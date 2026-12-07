@@ -41,7 +41,7 @@ Any computer with Python 3.9 or later (Windows, macOS or Linux), and two package
 ## Installing
 
 1. **Prepare the game's files on the PC.** In this folder, run `python prepare.py "path/to/your CD image.bin"`. It reads the CD's Mac volume and writes a folder `Civ2` here, about 95 MB: the CD's files in `Civ2/CD`, the game's code made ready for the Amiga (the `civ2-68k` files), and the CD's music in `Civ2/Music` (44 MB, only from a `.bin` image with its `.cue`: an `.iso` has no music on it, and the game then plays without). The CD's videos are left out, as the port does not play them. If the script says the application is not the one it knows, the CD is a different edition and the port will probably not run it.
-2. **Unpack `Civ2-Amiga-<version>.lha` on the Amiga**, wherever you like on the hard disk. It makes a drawer `Civ2` with the program `civ2` in it, and the Mac's Times, Helvetica and New York that the game lays out its windows with (`civ2-fonts`), and the Workbench's Times 15 for the menus (`Fonts`), used when your own `FONTS:` has none.
+2. **Unpack `Civ2-Amiga-<version>.lha` on the Amiga**, wherever you like on the hard disk. It makes a drawer `Civ2` with the program `civ2` in it, and the Mac's Times, Helvetica and New York that the game lays out its windows with (`civ2-fonts`), and XHelvetica 13 for the menus and the title bar (`Fonts`, with the Workbench's Times 15 where it is missing), used when your own `FONTS:` has none.
 3. **Copy the contents of the PC's `Civ2` folder into that drawer**, so that `civ2`, the `civ2-68k` files and the drawer `CD` are side by side.
 4. **Start it**: double-click the `civ2` icon in the drawer, or from a Shell `CD` into the drawer and type `civ2`. A requester asks for the screen mode the first time.
 
