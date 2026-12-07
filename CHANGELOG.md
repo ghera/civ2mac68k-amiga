@@ -2,6 +2,13 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 0.2.323 (2026-12-07)
+
+- The screen, on a graphics card: the mouse pointer keeps its own colours. Before, it took the game's and turned dark grey, or pink on the start screen.
+- The menus and the title bar are now in XHelvetica 13, a cleaner face at this size, in place of Times 15. The font is in the archive; Times 15 is still used where it is missing.
+- Fixes, on a graphics card: the title bar and its gadget no longer show in odd colours while the game starts, and the screen stays black until the first picture is ready.
+- Pictures and windows are copied to the screen a little quicker.
+
 ## 0.2.302 (2026-12-07)
 
 - Fixes: at its start the game no longer writes into a part of the Amiga's memory that is not its own, which is safer on accelerators and FPGA machines (a PiStorm, a MiniMig).

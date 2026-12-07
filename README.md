@@ -82,6 +82,7 @@ Required Notice: Copyright (c) 2026 ghera
 
 * Mikael Kalms' `c2p1x1_8_c5_bm`, the chunky-to-planar conversion used on AGA.
 * ReqTools, by Nico François and Magnus Holmgren, for the file requester (`Libs/reqtools.library` in the archive, freely distributable).
+* XHelvetica 13, the font of the menus and the title bar (`Fonts/XHelvetica` in the archive): Martin Huttenloher's font from MagicWB, in the version with the Euro sign from Aminet's `text/bfont/EuroXHelv.lha`.
 * The Mac's Times, Helvetica and New York bitmaps in `civ2-fonts` are Apple's, from Mac System 7.
 
 "Civilization" is a trademark of Take-Two Interactive. This project is not affiliated with or endorsed by Take-Two, Firaxis or MacSoft. It contains no part of the game.
