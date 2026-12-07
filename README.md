@@ -13,12 +13,21 @@ This package holds only our work. The game itself is not in it: you need your ow
 | | Minimum | Advised |
 | --- | --- | --- |
 | Processor | 68020 (a stock A1200's 68EC020 runs it, slowly) | 68030 at 50 MHz or better |
-| Fast RAM | 8 MB | 16 MB |
+| Fast RAM | 8 MB (in the game's low-memory mode: see below) | 16 MB |
+| Chip RAM | 2 MB | |
 | Graphics | AGA (640x480 or 640x512 in 256 colours) | a graphics card with a 640x480 or 800x600 screen mode in 256 colours |
 | System | Kickstart and Workbench 3.0 | 3.1 |
 | Hard disk | 60 MB free | |
 
 On AGA, the game is quickest on **PAL High Res Laced** (640x512, interlaced), the mode the requester offers first: on an A1200 with a 68030 at 50 MHz it answers each action in about half the time it takes on Productivity (opening a city 1.6 s against 2.8 s, a zoom 1.2 s against 2.4 s), because a 31 kHz screen takes much more of the chip memory's time. Productivity or DblPAL give a steady picture without the interlace flicker, on a monitor that shows them, at that cost in speed. A graphics card is quicker than either.
+
+### Memory
+
+How much fast RAM the game finds at its start decides how it runs:
+
+* **16 MB or more**: everything, with the pictures already drawn kept in memory, so that windows open quicker.
+* **From about 10 MB**: everything, with fewer pictures kept.
+* **8 MB**: the game's own low-memory mode, the one the Mac version takes when its memory is short: the large pictures are left out (the city window and the opening screens are drawn on a plain background), and the city window's View button does nothing. Everything else plays the same.
 
 ### How it plays on AGA
 

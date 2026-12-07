@@ -2,6 +2,11 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 0.3.335 (2026-12-07)
+
+- Fixes: the city window's View button no longer puts you back on the Workbench: the view of the city opens, and Return closes it.
+- Memory: with 16 MB of fast RAM or more the game keeps more of the pictures it has drawn, so windows open quicker. With 8 MB it runs in its own low-memory mode, as the Mac version does when its memory is short: the large pictures are left out and View does nothing, but the game no longer quits there. The README says what each amount of memory gives.
+
 ## 0.3.332 (2026-12-07)
 
 - Fixes: the throne room no longer stops the game with "The port stopped at trap": the text of each addition is shown, and the room can be improved.
