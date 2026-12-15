@@ -2,6 +2,11 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 0.6.472 (2026-12-15)
+
+* The README now compares the game with ShapeShifter at 50 MHz on the AGA 68030 and 25 MHz on the RTG 68040. The timings cover the Rome interface and World War II gameplay.
+* Gameplay is unchanged from 0.6.469. You can keep your installation, saved games and preferences.
+
 ## 0.6.469 (2026-12-15)
 
 * If the game takes a long time to quit, starting it with DIAG now gives a more precise record of where it paused on the way back to Workbench.
