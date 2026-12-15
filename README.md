@@ -76,7 +76,7 @@ The colours are the game's own, as Windows showed them. The icon's tool type `(M
 
 On the 14 steps below, the port took **21% less time on AGA** and **53% less time on RTG** than the Mac game running under ShapeShifter. Some individual actions were slower, especially opening the Civilopedia on RTG.
 
-We used WinUAE 6.1.0 on 15 December 2026 with cycle-exact emulation at the configured machine speed. The AGA machine was an A1200 with a Blizzard 1230-IV, 68030 at 28.4 MHz, 68882, 16 MB Fast RAM and PAL High Res Laced at 640×512. The RTG machine was an A4000 with a 68040 at 28 MHz, 64 MB Fast RAM and an 800×600 graphics card screen. Both used 256 colours. These are individual runs in emulation. Real hardware may give different times.
+We used WinUAE 6.1.0 with cycle-exact emulation at the configured machine speed. The AGA machine was an A1200 with a Blizzard 1230-IV, 68030 at 50 MHz, 68882, 16 MB Fast RAM and PAL High Res Laced at 640×512. The RTG machine was an A4000 with a 68040 at 25 MHz, 64 MB Fast RAM and an 800×600 graphics card screen. Both used 256 colours. These are individual runs in emulation. Real hardware may give different times.
 
 ### Rome
 
@@ -84,21 +84,21 @@ Each number is the time in seconds from input until the game next waited for inp
 
 | Action | AGA port | AGA ShapeShifter + MuEVD | RTG port | RTG ShapeShifter |
 |---|---:|---:|---:|---:|
-| Load Rome to notice | 1.46 | 1.62 | 0.54 | 0.78 |
-| Notice to map | 4.90 | 6.82 | 2.43 | 6.20 |
-| Open city | 2.62 | 3.15 | 1.22 | 2.12 |
-| Close city | 0.76 | 0.69 | 0.25 | 0.23 |
-| Open City Status | 1.48 | 1.72 | 0.51 | 1.08 |
-| Close City Status | 0.60 | 0.55 | 0.22 | 0.27 |
-| Zoom in | 1.26 | 2.36 | 0.71 | 2.49 |
-| Zoom out | 1.14 | 2.36 | 0.64 | 2.67 |
-| Open Tax Rate | 1.60 | 1.71 | 0.62 | 1.12 |
-| Close Tax Rate | 0.70 | 0.64 | 0.30 | 0.31 |
-| Open Wonders | 1.38 | 1.44 | 0.44 | 0.91 |
-| Close Wonders | 0.64 | 0.65 | 0.24 | 0.23 |
-| Open Civilopedia | 2.02 | 2.22 | 0.74 | 0.50 |
-| Close Civilopedia | 0.66 | 0.85 | 0.25 | 0.33 |
-| **Total before rounding** | **21.22** | **26.78** | **9.11** | **19.23** |
+| Load Rome to notice | 0.90 | 0.93 | 0.52 | 0.78 |
+| Notice to map | 3.38 | 4.03 | 2.42 | 6.21 |
+| Open city | 1.54 | 1.88 | 1.22 | 2.06 |
+| Close city | 0.48 | 0.59 | 0.27 | 0.27 |
+| Open City Status | 0.92 | 1.18 | 0.51 | 1.10 |
+| Close City Status | 0.40 | 0.53 | 0.20 | 0.25 |
+| Zoom in | 0.74 | 1.49 | 0.71 | 2.50 |
+| Zoom out | 0.68 | 1.49 | 0.63 | 2.68 |
+| Open Tax Rate | 0.96 | 1.31 | 0.63 | 1.02 |
+| Close Tax Rate | 0.44 | 0.49 | 0.30 | 0.27 |
+| Open Wonders | 1.34 | 1.03 | 0.44 | 1.02 |
+| Close Wonders | 0.42 | 0.54 | 0.24 | 0.21 |
+| Open Civilopedia | 1.22 | 1.73 | 0.74 | 0.50 |
+| Close Civilopedia | 0.46 | 0.43 | 0.25 | 0.33 |
+| **Total before rounding** | **13.88** | **17.66** | **9.08** | **19.18** |
 
 ### World War II
 
@@ -106,13 +106,13 @@ These tests use separate saves. Map recentring measures ten clicks on the World 
 
 | Seconds | AGA port | AGA ShapeShifter + MuEVD | RTG port | RTG ShapeShifter |
 |---|---:|---:|---:|---:|
-| Recentre the map ten times | 18.57 | 25.50 | 13.05 | 36.37 |
-| First move | 0.98 | Incomplete | 0.52 | Incomplete |
-| Second move | 0.78 | Incomplete | 0.46 | Incomplete |
-| Open the cease-fire prompt | 0.82 | 1.30 | 0.32 | 0.52 |
-| Resolve battle and select next unit | 8.77 | Incomplete | 5.76 | Incomplete |
-| Foreign Minister through end of talks | 11.39 | 13.27 | 5.38 | 6.26 |
-| End turn through four responses | 40.54 | Incomplete | 23.86 | Incomplete |
+| Recentre the map ten times | 10.93 | 13.64 | 12.66 | 36.65 |
+| First move | 0.72 | Incomplete | 0.51 | Incomplete |
+| Second move | 0.60 | Incomplete | 0.49 | Incomplete |
+| Open the cease-fire prompt | 0.48 | 0.85 | 0.32 | 0.52 |
+| Resolve battle and select next unit | 6.74 | Incomplete | 5.95 | Incomplete |
+| Foreign Minister through end of talks | 6.74 | 8.63 | 5.35 | 6.15 |
+| End turn through four responses | 25.81 | Incomplete | 20.57 | Incomplete |
 
 An incomplete run did not return to idle for every required step. Both Mac profiles timed out after 50 seconds on the first move and 65 seconds after confirming the attack, with sound files available and videos hidden. During the end turn test both Mac profiles stopped at Amsterdam. These runs give no speed comparison for the missing steps.
 
