@@ -2,6 +2,18 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 0.6.469 (2026-12-15)
+
+* If the game takes a long time to quit, starting it with DIAG now gives a more precise record of where it paused on the way back to Workbench.
+* The README includes updated AGA and RTG speed comparisons with ShapeShifter and a workaround for slow exits in WinUAE 6.1.0.
+* You can keep your saved games, preferences and Mac CD files from 0.4 or 0.5.
+
+## 0.5.461 (2026-12-15)
+
+* At normal zoom, the game draws terrain and units a little faster when you move around the map on AGA and RTG.
+* The map, World and Status windows now fill the selected screen from the start, even with 8 MB of Fast RAM. Low-memory mode still limits large pictures and City View.
+* On machines with 8 MB of Fast RAM the game now reserves its stack in Fast RAM before allocating the heap. This speeds up turns on both AGA and RTG.
+
 ## 0.4.453 (2026-12-15)
 
 - The game now plays all 59 original QuickTime movies directly from the Mac CD files on AGA and graphics cards. The opening, heralds, Wonders, High Council and endings have improved playback and timing.
