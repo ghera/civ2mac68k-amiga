@@ -2,6 +2,15 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 0.4.453 (2026-12-15)
+
+- The game now plays all 59 original QuickTime movies directly from the Mac CD files on AGA and graphics cards. The opening, heralds, Wonders, High Council and endings have improved playback and timing.
+- When upgrading, prepare the files again from the Mac CD and replace the old Movies drawer. Earlier converted files have the same names and are incompatible. The game skips videos in its 8 MB low-memory mode.
+
+## 0.3.380 (2026-12-11)
+
+- Added video playback on AGA and graphics cards using movies converted on the PC. Version 0.4 replaces this installation procedure.
+
 ## 0.3.335 (2026-12-07)
 
 - Fixes: the city window's View button no longer puts you back on the Workbench: the view of the city opens, and Return closes it.

@@ -8,6 +8,8 @@ with machfs. Into `--to` (default: `Civ2/` next to this script) go:
 * `CD/` - the CD's `Civilization II Files` and the application's folder, each file's data fork
   as the file and its resource fork as `<name>.rsrc` (what the program's File Manager reads),
   without the QuickTime movies (SKIP);
+* `Movies/` - the 59 original QuickTime files from `Video` and `Kings` together in one folder
+  (379 MB), each MOV's data fork copied unchanged;
 * the flat image and its tables (`civ2-68k-*`), built from the application's resource fork by
   `scripts/build-flat-image.py --packed`;
 * `Music/` - the CD's audio tracks, the game's music, as 8-bit AIFF (from a raw image only).
@@ -33,8 +35,8 @@ VOLUME_BLOCK = 4096	# the music's frames a Paula volume holds for: sound.c's buf
 APPLICATION = "Civilization II for 68K"
 KNOWN = "6f90df7efb4d10b961c44c34db624b399430869f"	# SHA-1 of the application's resource fork, the code
 KEEP = ("Civilization II Files", APPLICATION)	# the CD's folders the program reads
-SKIP = ("Civilization II Files/Civ2/Video", "Civilization II Files/Civ2/Kings")	# QuickTime movies (380 MB): the
-										# port has no QuickTime, and the game runs without them
+SKIP = ("Civilization II Files/Civ2/Video", "Civilization II Files/Civ2/Kings")	# the QuickTime movies, into
+										# Movies/ instead (movies())
 
 
 def cue_end(image):
@@ -108,8 +110,9 @@ def music(image, to):
     with its .cue has the audio; 0 files otherwise."""
     import random
     from array import array
-    if not image.with_suffix(".cue").is_file() or image.read_bytes()[:12] != b"\x00" + b"\xff" * 10 + b"\x00":
-        return 0
+    with image.open("rb") as raw:
+        if not image.with_suffix(".cue").is_file() or raw.read(12) != b"\x00" + b"\xff" * 10 + b"\x00":
+            return 0
     noise = random.Random(2)
     first = [noise.randrange(2048) for _ in range(65536)]
     second = [noise.randrange(2048) for _ in range(65521)]
@@ -161,6 +164,27 @@ def music(image, to):
     return count
 
 
+def movies(hfs, to):
+    """The CD's QuickTime movies, `Video`'s and `Kings`' (the heralds), into `to` side by side,
+    each MOV's data fork as it is: the program finds `:civ2:video:` and `:civ2:kings:` there
+    (project/src/files.c). The number written."""
+    found = {}
+    for skip in SKIP:
+        folder = hfs
+        for name in skip.split("/"):
+            folder = folder[name]
+        for name, item in folder.items():
+            if not name.upper().endswith(".MOV") or not hasattr(item, "data"):
+                continue
+            if not item.data or name.upper() in found:
+                raise SystemExit(f"Empty or duplicate CD movie: {name}")
+            found[name.upper()] = item.data
+    to.mkdir(parents=True, exist_ok=True)
+    for name, data in found.items():
+        (to / name).write_bytes(data)
+    return len(found)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("image", type=Path)
@@ -210,6 +234,10 @@ def main():
                     "--rsrc", str(rsrc), "--to", str(args.to)], check=True)
     for extra in list(args.to.glob("civ2-68k-analysis.*")) + [args.to / f"civ2-68k{end}" for end in (".elf", ".sym", "-slots.csv", "-traps.csv")]:
         extra.unlink(missing_ok=True)		# the builder's files for an analyser: the program reads none
+    count = movies(hfs, args.to / "Movies")
+    print(f"movies: {count} original Mac MOV files in {args.to / 'Movies'}")
+    if count != 59:
+        print("WARNING: the supported Mac CD contains 59 movies. Check your CD edition and image.")
     if not music(args.image, args.to / "Music"):
         print("no music: the CD's audio tracks are only in a raw image with its .cue (the game plays without)")
     print(f"ready: {args.to}")
