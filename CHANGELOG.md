@@ -27,6 +27,7 @@ Every version handed to players, newest first, and what it changes for them.
 ## 0.3.380 (2026-12-11)
 
 - Added video playback on AGA and graphics cards using movies converted on the PC. Version 0.4 replaces this installation procedure.
+- Colours: the icon's new tool type `(MACGAMMA)`, off in brackets, shows the colours as a Mac of the time did, a little lighter (or `civ2 MACGAMMA` in a Shell). Without it they stay as Windows showed them, as before.
 
 ## 0.3.335 (2026-12-07)
 
