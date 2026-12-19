@@ -74,9 +74,9 @@ The colours are the game's own, as Windows showed them. The icon's tool type `(M
 
 ## Speed against the Mac
 
-On the 14 steps below, the port took **21% less time on AGA** and **53% less time on RTG** than the Mac game running under ShapeShifter. Some individual actions were slower, especially opening the Civilopedia on RTG.
+On the 14 steps below, the port took **24% less time on AGA** and **54% less time on RTG** than the Mac game running under ShapeShifter. Some individual actions were slower, especially opening and closing the Civilopedia on RTG and closing the Tax Rate there. In the World War II tests the port was ahead on every step on RTG. On AGA the Mac was ahead on the two moves, the battle and the computer's turn, and the port on recentring the map, the cease-fire prompt, the notification to the map and diplomacy.
 
-We used WinUAE 6.1.0 with cycle-exact emulation at the configured machine speed. The AGA machine was an A1200 with a Blizzard 1230-IV, 68030 at 50 MHz, 68882, 16 MB Fast RAM and PAL High Res Laced at 640×512. The RTG machine was an A4000 with a 68040 at 25 MHz, 64 MB Fast RAM and an 800×600 graphics card screen. Both used 256 colours. These are individual runs in emulation. Real hardware may give different times.
+We used WinUAE 6.1.0 with cycle-exact emulation at the configured machine speed. The AGA machine was an A1200 with a Blizzard 1230-IV, 68030 at 50 MHz, 68882, 16 MB Fast RAM and PAL High Res Laced at 640×512. The RTG machine was an A4000 with a 68040 at 25 MHz, 64 MB Fast RAM and an 800×600 graphics card screen. Both used 256 colours. These are the middle of five runs each in emulation. Real hardware may give different times.
 
 ### Rome
 
@@ -84,41 +84,43 @@ Each number is the time in seconds from input until the game next waited for inp
 
 | Action | AGA port | AGA ShapeShifter + MuEVD | RTG port | RTG ShapeShifter |
 |---|---:|---:|---:|---:|
-| Load Rome to notice | 0.90 | 0.93 | 0.52 | 0.78 |
-| Notice to map | 3.38 | 4.03 | 2.42 | 6.21 |
-| Open city | 1.54 | 1.88 | 1.22 | 2.06 |
-| Close city | 0.48 | 0.59 | 0.27 | 0.27 |
-| Open City Status | 0.92 | 1.18 | 0.51 | 1.10 |
-| Close City Status | 0.40 | 0.53 | 0.20 | 0.25 |
-| Zoom in | 0.74 | 1.49 | 0.71 | 2.50 |
-| Zoom out | 0.68 | 1.49 | 0.63 | 2.68 |
-| Open Tax Rate | 0.96 | 1.31 | 0.63 | 1.02 |
-| Close Tax Rate | 0.44 | 0.49 | 0.30 | 0.27 |
-| Open Wonders | 1.34 | 1.03 | 0.44 | 1.02 |
-| Close Wonders | 0.42 | 0.54 | 0.24 | 0.21 |
-| Open Civilopedia | 1.22 | 1.73 | 0.74 | 0.50 |
-| Close Civilopedia | 0.46 | 0.43 | 0.25 | 0.33 |
-| **Total before rounding** | **13.88** | **17.66** | **9.08** | **19.18** |
+| Load Rome to notice | 0.94 | 1.01 | 0.52 | 0.77 |
+| Notice to map | 3.04 | 4.01 | 2.23 | 6.17 |
+| Open city | 1.50 | 1.94 | 1.11 | 2.06 |
+| Close city | 0.46 | 0.59 | 0.25 | 0.27 |
+| Open City Status | 0.90 | 1.07 | 0.49 | 1.06 |
+| Close City Status | 0.40 | 0.54 | 0.22 | 0.23 |
+| Zoom in | 0.72 | 1.49 | 0.71 | 2.50 |
+| Zoom out | 0.66 | 1.49 | 0.63 | 2.69 |
+| Open Tax Rate | 0.94 | 1.31 | 0.63 | 1.12 |
+| Close Tax Rate | 0.46 | 0.50 | 0.30 | 0.29 |
+| Open Wonders | 0.86 | 1.11 | 0.44 | 0.91 |
+| Close Wonders | 0.42 | 0.52 | 0.25 | 0.25 |
+| Open Civilopedia | 1.22 | 1.53 | 0.74 | 0.50 |
+| Close Civilopedia | 0.44 | 0.55 | 0.25 | 0.18 |
+| **Total before rounding** | **13.38** | **17.65** | **8.77** | **19.01** |
 
 ### World War II
 
-These tests use separate saves. Map recentring measures ten clicks on the World map. The two moves start with the Russian Armor at Kharkov. For combat we placed an Axis defender on the road east of the city. The battle time starts at confirmation and ends when the next unit is ready for orders.
+These tests use separate saves. Map recentring measures ten clicks on the World map. The two moves start with the Russian Armor at Kharkov. For combat we placed an Axis defender on the road east of the city and made the attack the Armor's last move, with the Armor already a veteran, so that both games go on to the same next unit and neither stops at a promotion. The battle time starts at confirmation and ends when the next unit is ready for orders.
 
 | Seconds | AGA port | AGA ShapeShifter + MuEVD | RTG port | RTG ShapeShifter |
 |---|---:|---:|---:|---:|
-| Recentre the map ten times | 10.93 | 13.64 | 12.66 | 36.65 |
-| First move | 0.72 | Incomplete | 0.51 | Incomplete |
-| Second move | 0.60 | Incomplete | 0.49 | Incomplete |
-| Open the cease-fire prompt | 0.48 | 0.85 | 0.32 | 0.52 |
-| Resolve battle and select next unit | 6.74 | Incomplete | 5.95 | Incomplete |
-| Foreign Minister through end of talks | 6.74 | 8.63 | 5.35 | 6.15 |
-| End turn through four responses | 25.81 | Incomplete | 20.57 | Incomplete |
+| Recentre the map ten times | 10.40 | 11.84 | 12.46 | 24.74 |
+| First move | 0.68 | 0.59 | 0.54 | 0.57 |
+| Second move | 0.56 | 0.53 | 0.46 | 0.50 |
+| Open the cease-fire prompt | 0.44 | 0.86 | 0.32 | 0.52 |
+| Resolve battle and select next unit | 6.28 | 5.33 | 5.01 | 6.44 |
+| Foreign Minister through end of talks | 6.64 | 8.96 | 5.48 | 6.24 |
+| End turn through four responses | 29.04 | 28.32 | 23.71 | 28.68 |
 
-An incomplete run did not return to idle for every required step. Both Mac profiles timed out after 50 seconds on the first move and 65 seconds after confirming the attack, with sound files available and videos hidden. During the end turn test both Mac profiles stopped at Amsterdam. These runs give no speed comparison for the missing steps.
+Left alone, the Mac game under ShapeShifter in WinUAE never finished a move, a battle or the computer's turn: the game's own millisecond clock, which it computes with floating point, always answered zero there, so its animation waits never ended. For the moves, the battle and the turn we replaced that one clock routine in the running Mac's memory with one that divides the Mac's microsecond count by a thousand, which keeps every wait at its length. The Mac ran without its sound files and the port played its sounds. Each number is the middle of five runs on that machine; the Mac's battle varied with the rounds' random draws (5.32 to 6.14 s on AGA, 6.42 to 6.46 s on RTG).
 
 ### Quitting on RTG in WinUAE
 
-With cycle-exact emulation enabled in WinUAE 6.1.0, returning to Workbench can take about 45 seconds after a long session. The window may appear unresponsive during that time. Allow it to finish. If this happens regularly, try disabling both CPU and memory cycle-exact emulation in a copy of your configuration. This changes game timing, so keep the original settings for speed comparisons.
+If you use WinUAE 6.1.0 with cycle-exact emulation, set Workbench to an RTG screen mode, let Workbench finish loading before starting Civ2 and leave the `CLOSEWB` tool type disabled. In our tests this let the game return to Workbench almost immediately while keeping cycle-exact timing.
+
+If Workbench uses a native Amiga screen mode or is closed, quitting an RTG game can take about 45 seconds after a long session. Allow it to finish. If you need that setup, try disabling CPU and memory cycle-exact emulation in a copy of your configuration. Keep the original settings for speed comparisons.
 
 ## Reporting a bug
 

@@ -2,6 +2,14 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 0.9.512 (2026-12-19)
+
+* The Civilopedia menu no longer lists Terrain Types, Game Concepts and Search Civilopedia, which did nothing: on the Mac they start a separate program that needs a PowerPC.
+* A click outside a window that waits for an answer now beeps, with the beep your Workbench is set to (a flash of the screen or a sound), as the Mac did.
+* The game shows its own pointers: the spinning globe while the computer plays its turn, and the others the original sets, in place of the Workbench's arrow.
+* The README's comparison with ShapeShifter is now the middle of five runs on each machine, and includes the Mac's times for unit moves, a battle and the computer's turn in World War II, which the Mac game could not finish before. The battle is timed on equal terms on both sides.
+* The game's rules are unchanged from 0.6.472. You can keep your saved games and preferences; replace the program with this version's.
+
 ## 0.6.472 (2026-12-15)
 
 * The README now compares the game with ShapeShifter at 50 MHz on the AGA 68030 and 25 MHz on the RTG 68040. The timings cover the Rome interface and World War II gameplay.
