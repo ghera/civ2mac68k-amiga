@@ -15,7 +15,7 @@ This package holds only our work. The game itself is not in it: you need your ow
 | Processor | 68020 (a stock A1200's 68EC020 runs it, slowly) | 68030 at 50 MHz or better |
 | Fast RAM | 8 MB (in the game's low-memory mode: see below) | 16 MB |
 | Chip RAM | 2 MB | |
-| Graphics | AGA (640x480 or 640x512 in 256 colours) | a graphics card with a 640x480 or 800x600 screen mode in 256 colours |
+| Graphics | AGA (640x480 or 640x512 in 256 colours) | a graphics card with a 640x480 or 800x600 screen mode in 256 colours (up to 1280x720) |
 | System | Kickstart and Workbench 3.0 | 3.1 |
 | Hard disk | 60 MB free for the base game | 500 MB free with movies and music |
 

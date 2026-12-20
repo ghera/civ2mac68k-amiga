@@ -2,6 +2,11 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 1.0.528 (2026-12-20)
+
+* Graphics cards: the game accepts screen modes up to 1280x720 (720p) in 256 colours. On screens wider than 1200 pixels it now keeps the normal window titles, dialogs and side panel, so the map fills the screen without oversized interface text.
+* The game's rules are unchanged from 1.0.524. You can keep your saved games and preferences.
+
 ## 1.0.524 (2026-12-20)
 
 * Music from the Conflicts in Civilization and Fantastic Worlds CDs: `prepare.py` accepts an add-on CD image beside the Mac CD image, writes its 17 or 23 tracks to `Music`, and adds its own titles to File > Pick Music. Pick Music shows the nine, 17 or 23 titles to match the `Music` folder, in two columns for Fantastic Worlds.
