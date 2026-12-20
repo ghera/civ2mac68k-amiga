@@ -2,6 +2,14 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 1.0.524 (2026-12-20)
+
+* Music from the Conflicts in Civilization and Fantastic Worlds CDs: `prepare.py` accepts an add-on CD image beside the Mac CD image, writes its 17 or 23 tracks to `Music`, and adds its own titles to File > Pick Music. Pick Music shows the nine, 17 or 23 titles to match the `Music` folder, in two columns for Fantastic Worlds.
+* The game can also play the music straight from a Civilization II, Conflicts in Civilization or Fantastic Worlds CD in a drive, which is recognised by its contents; the drive's audio output is used, and a `Music` drawer still takes over if the CD is taken out. On Kickstart 3.1 a SCSI CD works as it is; an A1200/A4000 IDE CD needs IDEfix97 (its `atapi.device` in `DEVS:` is enough; the unregistered demo shows a nag requester) or a newer `scsi.device` (see the README). No CD filesystem is needed. Give a Conflicts or Fantastic Worlds image to `prepare.py` as its second argument first, so that CD's Pick Music titles are in the game; otherwise that disc is skipped, and the tracks and titles always match.
+* A missing or unreadable track in `Music` no longer stops the music: the game goes on with another track when it can, and waits quietly when none of the tracks it shuffles is present.
+* The publisher's start-up splash is skipped at the start.
+* The game's rules are unchanged from 0.9.512. You can keep your saved games and preferences.
+
 ## 0.9.512 (2026-12-19)
 
 * The Civilopedia menu no longer lists Terrain Types, Game Concepts and Search Civilopedia, which did nothing: on the Mac they start a separate program that needs a PowerPC.

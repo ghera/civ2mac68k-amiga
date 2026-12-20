@@ -51,7 +51,7 @@ Use Python 3.9 or later on Windows, macOS or Linux. Run `python -m pip install m
 
 **Upgrading to 0.6?** Keep your saved games and `Preferences`. If you already prepared the Mac CD for 0.4 or 0.5, reuse those files and replace the program files from the new archive. For versions before 0.4, run the new `prepare.py` on your Mac CD image in a fresh folder and set aside the old `Movies` drawer. The earlier converted files also end in `.MOV` and cannot play in 0.6.
 
-1. **Prepare the game's files on the PC.** In this folder, run `python prepare.py "path/to/your CD image.bin"`. It reads the CD's Mac volume and writes a folder `Civ2` here, about 475 MB: the CD's files in `Civ2/CD`, the game's code made ready for the Amiga (the `civ2-68k` files), the CD's videos in `Civ2/Movies` (379 MB, below), and the CD's music in `Civ2/Music` (44 MB, only from a `.bin` image with its `.cue`: an `.iso` has no music on it, and the game then plays without). If the script says the application is not the one it knows, the CD is a different edition and the port will probably not run it.
+1. **Prepare the game's files on the PC.** In this folder, run `python prepare.py "path/to/your CD image.bin"`. It reads the CD's Mac volume and writes a folder `Civ2` here, about 475 MB: the CD's files in `Civ2/CD`, the game's code made ready for the Amiga (the `civ2-68k` files), the CD's videos in `Civ2/Movies` (379 MB, below), and the CD's music in `Civ2/Music` (44 MB, only from a `.bin` image with its `.cue`: an `.iso` has no music on it, and the game then plays without). If you also own a **Conflicts in Civilization** or **Fantastic Worlds** CD, give its image as a second argument (`python prepare.py "path/to/Mac CD.bin" "path/to/Conflicts.img"` or `"path/to/Fantastic Worlds.bin"`): the script then writes that CD's 17 or 23 music tracks and its Pick Music titles instead. If the script says the application is not the one it knows, the CD is a different edition and the port will probably not run it.
 2. **Unpack `Civ2-Amiga-<version>.lha` on the Amiga**, wherever you like on the hard disk. It makes a drawer `Civ2` with the program `civ2` in it, and the Mac's Times, Helvetica and New York that the game lays out its windows with (`civ2-fonts`), and XHelvetica 13 for the menus and the title bar (`Fonts`, with the Workbench's Times 15 where it is missing), used when your own `FONTS:` has none.
 3. **Copy the contents of the PC's `Civ2` folder into that drawer**. Put the `civ2-68k` files and the `CD` drawer beside `civ2`. Put `Movies` and `Music` there too if you want them. Avoid creating a second `Civ2` drawer inside the first.
 4. **Start it**: double-click the `civ2` icon in the drawer, or from a Shell `CD` into the drawer and type `civ2`. A requester asks for the screen mode the first time. The map and side panels fill that screen even with 8 MB of Fast RAM.
@@ -63,6 +63,30 @@ Saved games go through a file requester and may be kept anywhere. The game's pre
 Look for **59 original Mac MOV files** in the preparation report. The game plays these QuickTime movies directly on AGA and graphics cards. The 379 MB drawer contains 28 Wonders, three High Council reels, three Anarchy reels, 21 heralds, the opening, the spaceship launch and both endings. The Mac CD supplies everything in one step. No separate video converter is needed.
 
 We recommend 16 MB of fast RAM for video. The game skips movies in its 8 MB low-memory mode. You can leave out the entire `Movies` drawer to save disk space. Movie sound is part of each MOV and works without the optional `Music` drawer.
+
+## The music (optional)
+
+The music plays from the `Music` drawer, made by `prepare.py` from the Mac CD (nine tracks, 44 MB) or, when you give a Conflicts in Civilization or Fantastic Worlds CD image as its second argument, from that CD instead (17 tracks, 94 MB, or 23 tracks, 131 MB). `prepare.py` also copies the add-on CD's own Pick Music titles into the game's text files. File > Pick Music lists the nine, 17 or 23 tracks of the folder, in two columns for Fantastic Worlds. If a track file is missing or cannot be read, the music goes on with another track when it can, and waits quietly when none of the tracks it plays at random is there. Put `Music` beside `CD` in the game's drawer, as with `Movies`.
+
+## Music from a CD drive (optional)
+
+The game can play from a disc in a drive, without a `Music` drawer: it recognises the Civilization II CD (Mac or PC, nine tracks), the Conflicts in Civilization CD (17) and the Fantastic Worlds CD (23) by the disc's table of contents, and plays the tracks with the drive's own CD audio; any other disc is ignored. The Conflicts and Fantastic Worlds titles come from the add-on CD image given to `prepare.py` as its second argument, so run it with that image first: a 17- or 23-track disc without its titles in `GAME.TXT` is skipped rather than shown with the nine Mac titles. A recognised CD takes precedence over `Music`; if it is taken out between two tracks the `Music` drawer, if present, takes over at the next one. The drive's audio must reach your speakers: on an A1200 or A4000 connect the CD-ROM drive's audio cable to the Amiga (or to an external mixer); the CD32 and CDTV mix it internally.
+
+### Requirements
+
+No CD filesystem such as CacheCDFS or AmiCDFS is needed: the game does not mount the disc, it talks to the drive directly (a CDFS is only needed to read data files from a CD in Workbench).
+
+* **A3000 or A4000T SCSI CD-ROM**: works with Kickstart/Workbench 3.1's own SCSI driver. The A3000's is `scsi.device`; the A4000T's SCSI is `2ndscsi.device`, which the game checks (or set it with `CDDEVICE=2ndscsi.device`).
+* **A1200 or A4000 IDE CD-ROM with Kickstart/Workbench 3.1**: Kickstart 3.1's `scsi.device` has no ATAPI support (no CD access at all, not only for music). Copy IDEfix97's `atapi.device` (Aminet `driver/media/IDEfix97.lha`) to `DEVS:`: that is enough, you do not need to run the resident `C:IDEfix` command (the shareware package's unregistered demo shows a nag requester if you do). The game probes `atapi.device` first. Alternatively use the newer `scsi.device` of AmigaOS 3.1.4, 3.2, 3.5 or 3.9 (the `AmigaOS ROM Update` loaded by SetPatch).
+* **Other controllers** (accelerator SCSI kits, Zorro II/III SCSI cards, buffered IDE interfaces): set the driver's device name and unit with the icon's tool types or on the Shell's line: `CDDEVICE=2ndscsi.device CDUNIT=3`, or `civ2 CDDEVICE=scsi.device CDUNIT=1`. `CDDEVICE`'s unit defaults to 0 and units 0 to 7 are tried when `CDDEVICE` is not given.
+
+### Tested on WinUAE 6.1.0
+
+* A Blizzard 1230-IV A1200 (68030 at 50 MHz, Kickstart 3.1, AGA) with an IDE CD and IDEfix97's `atapi.device` in `DEVS:`: the Fantastic Worlds CD is recognised (`sound-cd-source 2`, `sound-cd-last 24`, `final 1`).
+* An A4000/040 with Kickstart 3.1 IDE CD and `atapi.device`: Fantastic Worlds (24), Conflicts in Civilization (18) and the Mac Civilization II CD (10) are recognised; a foreign audio CD falls back to the `Music` drawer (source 1) or to no music (source 0).
+* An A4000T SCSI CD with Kickstart 3.1 (40.70): the SCSI commands and CD recognition work.
+* An A1200 IDE CD with Kickstart 3.2.1's `scsi.device`: the standalone SCSI command test passed.
+* An A4000 with a 68060, CyberVision 64/3D and AmigaOS 3.9 (Kickstart 3.x rev 45.066) and an IDE CD: recognised with no IDEfix97 (`sound-cd-source 2`, `sound-cd-last 24`, `final 1`).
 
 ## What works
 
