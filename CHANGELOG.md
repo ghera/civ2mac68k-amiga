@@ -2,6 +2,13 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 1.0.536 (2026-12-21)
+
+* Cancel in the first start's screen mode requester now quits instead of starting the game in the selected mode. The next start asks again.
+* Graphics cards without a hardware mouse pointer (seen on a Minimig with a card): moving the pointer no longer brings back a small square of the previous screen. On these cards the game now draws through the system, which is a little slower; cards with a hardware pointer are unchanged.
+* A new icon: CIVILIZATION in white and II in blue, with a black shadow.
+* The game's rules are unchanged from 1.0.528. You can keep your saved games and preferences.
+
 ## 1.0.528 (2026-12-20)
 
 * Graphics cards: the game accepts screen modes up to 1280x720 (720p) in 256 colours. On screens wider than 1200 pixels it now keeps the normal window titles, dialogs and side panel, so the map fills the screen without oversized interface text.
