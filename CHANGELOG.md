@@ -2,6 +2,11 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 1.0.547 (2026-12-21)
+
+* Graphics cards without a hardware mouse pointer (such as the Minimig's): the game is as fast again as on other cards. It now draws its own pointer on these cards, the game's own arrow and cursors, while menus and requesters keep the system's pointer.
+* The game's rules are unchanged from 1.0.541. You can keep your saved games and preferences.
+
 ## 1.0.541 (2026-12-21)
 
 * The icon's shadow is now one pixel down and right; 1.0.536 had a doubled shadow by mistake.
