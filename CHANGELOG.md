@@ -2,6 +2,11 @@
 
 Every version handed to players, newest first, and what it changes for them.
 
+## 1.0.541 (2026-12-21)
+
+* The icon's shadow is now one pixel down and right; 1.0.536 had a doubled shadow by mistake.
+* The game's rules are unchanged from 1.0.536. You can keep your saved games and preferences.
+
 ## 1.0.536 (2026-12-21)
 
 * Cancel in the first start's screen mode requester now quits instead of starting the game in the selected mode. The next start asks again.
